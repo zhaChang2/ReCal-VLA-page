@@ -44,6 +44,7 @@ a{color:var(--env)}
 img,video{max-width:100%;display:block}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .narrow{max-width:820px;margin:0 auto}
+.justify{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
 section{padding:56px 0;border-top:1px solid var(--line)}
 section.alt{background:var(--bg-soft)}
 h2{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:34px;line-height:1.2;margin:0 0 8px;text-align:center;letter-spacing:-.01em}
@@ -66,8 +67,13 @@ header.hero{padding:64px 0 28px;text-align:center}
 .venue{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cal);background:var(--cal-soft);padding:4px 12px;border-radius:999px;margin-bottom:18px}
 h1{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 auto 14px;max-width:940px;letter-spacing:-.015em}
 h1 .name{background:linear-gradient(90deg,var(--env),var(--wm) 55%,var(--cal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.authors{font-size:17px;color:var(--text);margin:4px 0}
-.affil{font-size:14px;color:var(--muted);margin-bottom:22px}
+.authors{font-size:17px;color:var(--text)}
+.authors{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;max-width:900px;margin:6px auto 10px}
+.authors .au{white-space:nowrap}
+.authors sup{font-size:.68em;color:var(--muted);margin-left:1px}
+.affil{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;font-size:14px;color:var(--muted);margin:0 auto 6px;max-width:900px}
+.affil span{white-space:normal}
+.affil.note{margin-bottom:22px;font-size:13px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px;border:0}
 .btn svg{width:16px;height:16px}
@@ -179,6 +185,7 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);text-align:center;fo
 }
 @media (max-width:520px){
   .wrap{padding:0 16px}
+  .justify{text-align:left;hyphens:manual;-webkit-hyphens:manual}
   .stat .v{font-size:26px}
   .tldr{font-size:17px}
   .replay{grid-template-columns:26px 1fr}
@@ -202,10 +209,27 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);text-align:center;fo
 
 <header class="hero">
   <div class="wrap">
-    <div class="venue">CVPR 2027 · under review</div>
     <h1><span class="name">ReCal-VLA</span>: Sample-Efficient VLA Reinforcement Learning via Replay-Calibrated World-Model Mixing</h1>
-    <p class="authors">Anonymous Authors</p>
-    <p class="affil">Paper under double-blind review</p>
+    <p class="authors">
+      <span class="au">Xiaowen Chang<sup>1,3*</sup></span>
+      <span class="au">Haoming Xu<sup>2,3*</sup></span>
+      <span class="au">Yiqi Deng<sup>3,4</sup></span>
+      <span class="au">Yaqing Xu<sup>3,5</sup></span>
+      <span class="au">Xiurui Guo<sup>3,6</sup></span>
+      <span class="au">Wenchao Xue<sup>1†</sup></span>
+      <span class="au">Jiafeng Xu<sup>7†</sup></span>
+      <span class="au">Hao Dong<sup>3,7</sup></span>
+    </p>
+    <p class="affil">
+      <span><sup>1</sup>School of Advanced Interdisciplinary Sciences, UCAS</span>
+      <span><sup>2</sup>University of Chinese Academy of Sciences</span>
+      <span><sup>3</sup>QYRO</span>
+      <span><sup>4</sup>Beihang University</span>
+      <span><sup>5</sup>Renmin University of China</span>
+      <span><sup>6</sup>Beijing Institute of Technology</span>
+      <span><sup>7</sup>Peking University</span>
+    </p>
+    <p class="affil note">* Equal contribution &nbsp;&nbsp; † Corresponding authors</p>
     <div class="btns">
       <a class="btn soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h9l5 5v15H6zM14 3v5h5"/></svg>Paper</a>
       <a class="btn soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v16H4z" opacity=".25"/><path d="M7 8h10v2H7zm0 4h10v2H7z"/></svg>arXiv</a>
@@ -235,7 +259,7 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);text-align:center;fo
 <section id="abstract">
   <div class="wrap narrow">
     <h2>Abstract</h2>
-    <p style="margin-top:20px">Reinforcement learning (RL) inside learned world models (WMs) can post-train vision-language-action (VLA) policies with less physical interaction. However, WM-only training can exploit visual and dynamics prediction errors, which degrades transfer to simulators and physical robots. Hybrid training with environment rollouts curbs this exploitation, yet still requires deciding how strongly WM rollouts should influence policy updates and how much environment interaction to keep. We introduce <b>ReCal-VLA</b>, a <b>Re</b>play-<b>Cal</b>ibrated hybrid group-relative policy optimization (GRPO) method for VLA post-training that answers both questions. Under GRPO, a reward offset shared within a group cancels, but discrepancies in relative outcomes still distort the advantages used for policy updates. We therefore normalize advantages separately for environment and WM groups, and scale WM advantages by a WM advantage weight. This weight sets the contribution of each WM rollout independently of the sampling proportion. At the end of each training stage, ReCal-VLA replays recorded environment actions through the WM at no interaction cost. Regressing environment advantages on WM advantages sets the WM advantage weight. The reverse regression measures how much environment signal the WM recovers, and it sets the next stage's environment fraction. A per-task allocation then directs environment rollouts toward tasks whose groups still have mixed outcomes. On four LIBERO suites, ReCal-VLA improves mean success by 7.6 points over WM-only training and uses 43% fewer simulator trajectories than simulator-only training at comparable success. On real-world cloth folding, it matches a fixed mixture with 45% fewer robot episodes, and it comes within 2 points of robot-only training with 72% fewer.</p>
+    <p class="justify" style="margin-top:20px">Reinforcement learning (RL) inside learned world models (WMs) can post-train vision-language-action (VLA) policies with less physical interaction. However, WM-only training can exploit visual and dynamics prediction errors, which degrades transfer to simulators and physical robots. Hybrid training with environment rollouts curbs this exploitation, yet still requires deciding how strongly WM rollouts should influence policy updates and how much environment interaction to keep. We introduce <b>ReCal-VLA</b>, a <b>Re</b>play-<b>Cal</b>ibrated hybrid group-relative policy optimization (GRPO) method for VLA post-training that answers both questions. Under GRPO, a reward offset shared within a group cancels, but discrepancies in relative outcomes still distort the advantages used for policy updates. We therefore normalize advantages separately for environment and WM groups, and scale WM advantages by a WM advantage weight. This weight sets the contribution of each WM rollout independently of the sampling proportion. At the end of each training stage, ReCal-VLA replays recorded environment actions through the WM at no interaction cost. Regressing environment advantages on WM advantages sets the WM advantage weight. The reverse regression measures how much environment signal the WM recovers, and it sets the next stage's environment fraction. A per-task allocation then directs environment rollouts toward tasks whose groups still have mixed outcomes. On four LIBERO suites, ReCal-VLA improves mean success by 7.6 points over WM-only training and uses 43% fewer simulator trajectories than simulator-only training at comparable success. On real-world cloth folding, it matches a fixed mixture with 45% fewer robot episodes, and it comes within 2 points of robot-only training with 72% fewer.</p>
   </div>
 </section>
 
@@ -480,11 +504,11 @@ footer{padding:36px 0 48px;border-top:1px solid var(--line);text-align:center;fo
   <div class="wrap narrow">
     <h2>BibTeX</h2>
     <p class="kicker">The citation will be updated once the paper is public.</p>
-    <pre class="bib" id="bibText">@inproceedings{recalvla2027,
+    <pre class="bib" id="bibText">@misc{recalvla2027,
   title     = {ReCal-VLA: Sample-Efficient VLA Reinforcement Learning
                via Replay-Calibrated World-Model Mixing},
-  author    = {Anonymous},
-  booktitle = {Under review},
+  author    = {Chang, Xiaowen and Xu, Haoming and Deng, Yiqi and Xu, Yaqing
+               and Guo, Xiurui and Xue, Wenchao and Xu, Jiafeng and Dong, Hao},
   year      = {2027}
 }<button class="copy" id="copyBib" type="button">Copy</button></pre>
   </div>
